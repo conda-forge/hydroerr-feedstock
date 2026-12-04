@@ -1,6 +1,7 @@
 {% set name = "HydroErr" %}
 {% set version = "2.1.0" %}
 {% set sha256 = "52dc3715e2ceccdb44a7c77eca7bbc4596a492870645a37bced90e83549cca07" %}
+{% set python_min = "3.11" %}
 
 package:
   name: {{ name|lower }}
@@ -17,11 +18,11 @@ build:
 
 requirements:
   host:
-    - python >=3.10,<=3.15
-    - uv-build >=0.9.14,<0.10.0
+    - python {{ python_min }}
+    - uv-build >=0.9.14,<0.14.0
     - pip
   run:
-    - python >=3.10,<=3.15
+    - python >={{ python_min }}
     - numpy >=2.0,<3.dev0
     - scipy >=1.0,<2.dev0
 
@@ -32,6 +33,7 @@ test:
   commands:
     - pip check
   requires:
+    - python {{ python_min }}
     - pip
 
 about:
