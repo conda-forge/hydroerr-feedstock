@@ -1,13 +1,13 @@
 {% set name = "HydroErr" %}
-{% set version = "2.0.0" %}
-{% set sha256 = "2e7d1e736816dae35a213ac6474ed72b918e44c8d6d2d34f049d0ba697a8a47f" %}
+{% set version = "2.1.0" %}
+{% set sha256 = "52dc3715e2ceccdb44a7c77eca7bbc4596a492870645a37bced90e83549cca07" %}
 
 package:
   name: {{ name|lower }}
   version: {{ version }}
 
 source:
-  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/{{ name | lower }}-{{ version }}.tar.gz
+  url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/{{ name | lower }}-{{ version }}.tar.gz
   sha256: {{ sha256 }}
 
 build:
